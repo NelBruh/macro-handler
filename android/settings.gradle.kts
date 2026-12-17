@@ -23,3 +23,5 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Macro_handler"
+include(":app")
+ 
