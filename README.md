@@ -54,6 +54,27 @@ La documentación interactiva queda en `http://<IP-de-Tailscale>:8766/docs` (el 
 
 > No uses `--workers` con más de 1: el registro de ejecuciones vive en memoria del proceso.
 
+## Usar el .exe
+
+Como alternativa a `uv run`, el servidor se puede empaquetar en un solo ejecutable de Windows
+(PyInstaller):
+
+```bash
+uv run pyinstaller --onefile --name macro-handler --paths src --collect-submodules uvicorn src/macro_handler/main.py
+```
+
+El resultado queda en `dist/macro-handler.exe`; la carpeta `releases/` (no se sube a git) guarda
+la copia lista para usar junto al APK. Para ejecutarlo, en la misma carpeta que el `.exe`:
+
+- Un fichero `.env` (hay una plantilla en `releases/.env.example`) con `MACRO_TOKEN`,
+  `MACRO_HOST` (la IP de Tailscale del PC) y `MACRO_PORT`.
+- Una carpeta `macros/` con los scripts.
+- Para los macros `.py`, `MACRO_PYTHON` con la ruta de un `python.exe` real. El `python` del
+  PATH suele ser el atajo de la Microsoft Store, que no sirve.
+
+Se abre haciendo doble clic en `macro-handler.exe` o desde una terminal; si falta el token,
+avisa de qué falta y se cierra.
+
 ## API
 
 Todas las rutas exigen la cabecera `Authorization: Bearer <MACRO_TOKEN>`.
