@@ -60,7 +60,7 @@ Como alternativa a `uv run`, el servidor se puede empaquetar en un solo ejecutab
 (PyInstaller):
 
 ```bash
-uv run pyinstaller --onefile --name macro-handler --paths src --collect-submodules uvicorn src/macro_handler/main.py
+uv run pyinstaller --onefile --noconsole --name macro-handler --paths src --collect-submodules uvicorn src/macro_handler/main.py
 ```
 
 El resultado queda en `dist/macro-handler.exe`; la carpeta `releases/` (no se sube a git) guarda
@@ -72,8 +72,10 @@ la copia lista para usar junto al APK. Para ejecutarlo, en la misma carpeta que 
 - Para los macros `.py`, `MACRO_PYTHON` con la ruta de un `python.exe` real. El `python` del
   PATH suele ser el atajo de la Microsoft Store, que no sirve.
 
-Se abre haciendo doble clic en `macro-handler.exe` o desde una terminal; si falta el token,
-avisa de qué falta y se cierra.
+Se abre haciendo doble clic en `macro-handler.exe`. No abre ventana: aparece un icono en la
+bandeja del sistema (puede estar bajo la flecha ^). Con el botón derecho se puede abrir la
+documentación (`/docs`) o salir, que apaga el servidor. Si falta el token, un cuadro de mensaje
+avisa de qué falta y el programa se cierra.
 
 ## API
 
