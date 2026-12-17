@@ -11,7 +11,7 @@ from macro_handler.services.run_manager import get_run_manager
 class MacroService:
 
     INTERPRETERS = {
-    ".py": [sys.executable],
+    ".py": [settings.PYTHON if getattr(sys, "frozen", False) else sys.executable],
     ".ps1": ["powershell", "-NoProfile", "-File"],
     ".bat": ["cmd", "/c"],
     ".cmd": ["cmd", "/c"],

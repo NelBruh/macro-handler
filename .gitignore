@@ -16,6 +16,8 @@ env/
 # Packaging / build
 build/
 dist/
+releases/
+*.spec
 *.egg-info/
 .eggs/
 
